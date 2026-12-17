@@ -1,0 +1,181 @@
+{
+  "dataset": {
+    "total_urls": 12000,
+    "legitimas": 7800,
+    "phishing": 4200,
+    "tasa_phishing": 0.35,
+    "train_size": 9600,
+    "test_size": 2400,
+    "seed": 42,
+    "categorias": {
+      "legit_estandar": 3484,
+      "legit_autenticacion": 2096,
+      "legit_campana_aliado": 1834,
+      "phish_sitio_comprometido": 1567,
+      "phish_typosquatting": 844,
+      "phish_subdominio_marca": 757,
+      "phish_ofuscacion_senuelo": 693,
+      "legit_intranet_lab": 386,
+      "phish_ip_literal": 339
+    }
+  },
+  "modelos": {
+    "Regresion Logistica": {
+      "cv_roc_auc_mean": 0.8534,
+      "cv_roc_auc_std": 0.0175,
+      "cv_pr_auc_mean": 0.8078,
+      "cv_pr_auc_std": 0.021,
+      "roc_auc": 0.858,
+      "pr_auc": 0.815,
+      "precision": 0.806,
+      "recall": 0.6429,
+      "f1": 0.7152,
+      "fpr": 0.0833,
+      "confusion_matrix": {
+        "tn": 1430,
+        "fp": 130,
+        "fn": 300,
+        "tp": 540
+      }
+    },
+    "Random Forest": {
+      "cv_roc_auc_mean": 0.9769,
+      "cv_roc_auc_std": 0.0036,
+      "cv_pr_auc_mean": 0.9667,
+      "cv_pr_auc_std": 0.005,
+      "roc_auc": 0.9763,
+      "pr_auc": 0.9649,
+      "precision": 0.9453,
+      "recall": 0.844,
+      "f1": 0.8918,
+      "fpr": 0.0263,
+      "confusion_matrix": {
+        "tn": 1519,
+        "fp": 41,
+        "fn": 131,
+        "tp": 709
+      }
+    },
+    "HistGradientBoosting": {
+      "cv_roc_auc_mean": 0.98,
+      "cv_roc_auc_std": 0.0028,
+      "cv_pr_auc_mean": 0.9705,
+      "cv_pr_auc_std": 0.0043,
+      "roc_auc": 0.9796,
+      "pr_auc": 0.9695,
+      "precision": 0.9361,
+      "recall": 0.8548,
+      "f1": 0.8936,
+      "fpr": 0.0314,
+      "confusion_matrix": {
+        "tn": 1511,
+        "fp": 49,
+        "fn": 122,
+        "tp": 718
+      }
+    }
+  },
+  "mejor_modelo": {
+    "nombre": "HistGradientBoosting",
+    "criterio_seleccion": "Mayor ROC-AUC promedio en StratifiedKFold (5 folds)",
+    "umbral_clasificacion": 0.5,
+    "cv_roc_auc_mean": 0.98,
+    "cv_roc_auc_std": 0.0028,
+    "cv_pr_auc_mean": 0.9705,
+    "cv_pr_auc_std": 0.0043,
+    "roc_auc": 0.9796,
+    "pr_auc": 0.9695,
+    "precision": 0.9361,
+    "recall": 0.8548,
+    "f1": 0.8936,
+    "fpr": 0.0314,
+    "confusion_matrix": {
+      "tn": 1511,
+      "fp": 49,
+      "fn": 122,
+      "tp": 718
+    }
+  },
+  "importancia_permutacion": [
+    {
+      "feature": "min_brand_edit_distance",
+      "importance_mean": 0.1563,
+      "importance_std": 0.00931
+    },
+    {
+      "feature": "subdomain_depth",
+      "importance_mean": 0.12018,
+      "importance_std": 0.00362
+    },
+    {
+      "feature": "query_length",
+      "importance_mean": 0.04524,
+      "importance_std": 0.00375
+    },
+    {
+      "feature": "brand_in_subdomain_not_domain",
+      "importance_mean": 0.03637,
+      "importance_std": 0.00134
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "importance_mean": 0.03478,
+      "importance_std": 0.00201
+    },
+    {
+      "feature": "path_entropy",
+      "importance_mean": 0.01754,
+      "importance_std": 0.00123
+    },
+    {
+      "feature": "digit_ratio",
+      "importance_mean": 0.00894,
+      "importance_std": 0.0008
+    },
+    {
+      "feature": "is_https",
+      "importance_mean": 0.00814,
+      "importance_std": 0.00123
+    },
+    {
+      "feature": "host_length",
+      "importance_mean": 0.00474,
+      "importance_std": 0.00087
+    },
+    {
+      "feature": "url_length",
+      "importance_mean": 0.00393,
+      "importance_std": 0.00061
+    },
+    {
+      "feature": "host_entropy",
+      "importance_mean": 0.00227,
+      "importance_std": 0.00068
+    },
+    {
+      "feature": "num_hyphens",
+      "importance_mean": 0.002,
+      "importance_std": 0.00033
+    },
+    {
+      "feature": "num_digits",
+      "importance_mean": 0.00139,
+      "importance_std": 0.00023
+    },
+    {
+      "feature": "num_dots",
+      "importance_mean": 0.00079,
+      "importance_std": 0.00018
+    },
+    {
+      "feature": "has_ip_host",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "has_at_symbol",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    }
+  ]
+}
